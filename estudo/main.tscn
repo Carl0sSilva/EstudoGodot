@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dpoufhdyy1qts"]
+
+[ext_resource type="Texture2D" uid="uid://q50riasno10j" path="res://assets/grass.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bmt8dn6ahw0me" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://2pu42g2tltjx" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c3by8q15pdtsi" path="res://cactus.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dbyhwmll0w8yo" path="res://coins.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node2D" unique_id=128882889]
+script = ExtResource("1_h2yge")
+coin_scene = ExtResource("4_1bvp3")
+cactus_scene = ExtResource("3_lquwl")
+
+[node name="Background" type="TextureRect" parent="." unique_id=863411237]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 480.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0xm2m")
+stretch_mode = 1
+
+[node name="Player" parent="." unique_id=1530289035 instance=ExtResource("2_h2yge")]
+position = Vector2(229, 200)
+
+[node name="GameTimer" type="Timer" parent="." unique_id=710426517]

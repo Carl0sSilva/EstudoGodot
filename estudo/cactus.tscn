@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c3by8q15pdtsi"]
+
+[ext_resource type="Texture2D" uid="uid://c000ewkunqs" path="res://assets/cactus.png" id="1_arctj"]
+[ext_resource type="Script" uid="uid://bq1acw1ddqamy" path="res://cactus.gd" id="1_v3bmc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v3bmc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_arctj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2xdd"]
+
+[node name="Cactus" type="Area2D" unique_id=1841288236 groups=["obstacles"]]
+script = ExtResource("1_v3bmc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2000705847]
+sprite_frames = SubResource("SpriteFrames_v3bmc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135900378]
+shape = SubResource("CapsuleShape2D_l2xdd")
